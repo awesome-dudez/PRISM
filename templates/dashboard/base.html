@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Prism Admin{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900">
+  <div class="min-h-screen">
+    <header class="border-b border-slate-200 bg-white shadow-sm">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <div class="text-lg font-semibold">Prism Admin</div>
+        <div class="text-sm text-slate-600">{{ request.user.username }}</div>
+      </div>
+    </header>
+
+    <div class="mx-auto flex max-w-6xl gap-6 px-6 py-8">
+      <aside class="w-56 space-y-2">
+        <a class="block rounded px-3 py-2 text-sm font-medium hover:bg-white hover:shadow" href="/prism-admin/dashboard/">Dashboard</a>
+        <a class="block rounded px-3 py-2 text-sm font-medium hover:bg-white hover:shadow" href="/prism-admin/submissions/">Submissions</a>
+        <a class="block rounded px-3 py-2 text-sm font-medium hover:bg-white hover:shadow" href="/prism-admin/articles/">Articles</a>
+        <a class="block rounded px-3 py-2 text-sm font-medium hover:bg-white hover:shadow" href="/prism-admin/issues/">Issues</a>
+        <a class="block rounded px-3 py-2 text-sm font-medium hover:bg-white hover:shadow" href="/prism-admin/pages/">Pages</a>
+        <a class="block rounded px-3 py-2 text-sm font-medium hover:bg-white hover:shadow" href="/prism-admin/announcements/">Announcements</a>
+        <a class="block rounded px-3 py-2 text-sm font-medium hover:bg-white hover:shadow" href="/prism-admin/settings/">Settings</a>
+        <a class="block rounded px-3 py-2 text-sm font-medium text-red-600 hover:bg-white hover:shadow" href="/prism-admin/logout/">Logout</a>
+      </aside>
+
+      <section class="flex-1">
+        {% include 'includes/messages.html' %}
+        {% block content %}{% endblock %}
+      </section>
+    </div>
+  </div>
+</body>
+</html>

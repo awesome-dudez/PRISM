@@ -1,0 +1,21 @@
+{% extends "public/base.html" %}
+{% block title %}{{ issue }} — {{ site_settings.journal_name|default:"Prism Journal" }}{% endblock %}
+{% block content %}
+<h1 class="mb-2 text-2xl font-semibold">{{ issue }}</h1>
+<p class="mb-4 text-slate-600">{{ issue.description }}</p>
+
+<div class="rounded-lg bg-white shadow">
+  <div class="border-b border-slate-200 px-4 py-3 text-sm font-semibold">Table of Contents</div>
+  <ul class="divide-y divide-slate-200">
+    {% for article in articles %}
+      <li class="px-4 py-3">
+        <a href="/articles/{{ article.slug }}/" class="text-lg font-semibold text-blue-700 hover:underline">{{ article.title }}</a>
+        <div class="text-sm text-slate-600">{{ article.authors }}</div>
+        <div class="text-sm text-slate-500">{{ article.category }}</div>
+      </li>
+    {% empty %}
+      <li class="px-4 py-3 text-slate-600">No articles published yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

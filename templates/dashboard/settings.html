@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-xl font-semibold">Settings</h1>
+<form method="post" enctype="multipart/form-data" class="space-y-4 rounded-lg bg-white p-4 shadow">
+  {% csrf_token %}
+  {% for field in form %}
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<p class="text-xs text-slate-500">{{ field.help_text }}</p>{% endif %}
+      {% if field.errors %}<p class="text-sm text-red-600">{{ field.errors|striptags }}</p>{% endif %}
+    </div>
+  {% endfor %}
+  <div class="flex gap-2">
+    <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Save</button>
+  </div>
+</form>
+{% endblock %}

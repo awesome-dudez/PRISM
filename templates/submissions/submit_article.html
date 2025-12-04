@@ -1,0 +1,71 @@
+{% extends "public/base.html" %}
+{% block title %}Submit Article - {{ site_settings.journal_name|default:"Prism Journal" }}{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-5xl space-y-6">
+  <div class="overflow-hidden rounded-2xl bg-gradient-to-r from-blue-800 via-sky-700 to-cyan-600 px-6 py-7 text-white shadow-lg">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div class="space-y-2">
+        <p class="text-xs uppercase tracking-[0.2em] text-blue-100">Submissions</p>
+        <h1 class="text-3xl font-semibold">Submit your article</h1>
+        <p class="text-sm text-blue-50">Share your latest manuscript for peer review.</p>
+      </div>
+      <div class="flex items-center gap-3 rounded-xl bg-white/15 px-4 py-3 text-sm font-semibold">
+        <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-300"></span>Open now</span>
+        <span class="hidden text-xs uppercase tracking-wide md:inline">Avg response: 2 weeks</span>
+      </div>
+    </div>
+    <div class="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+      <div class="rounded-lg bg-white/10 p-3">PDF, DOC, DOCX</div>
+      <div class="rounded-lg bg-white/10 p-3">Blind review ready</div>
+      <div class="rounded-lg bg-white/10 p-3 sm:col-span-1">Need help? {{ site_settings.contact_email|default:"editor@example.com" }}</div>
+    </div>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-[1.6fr,1fr] lg:items-start">
+    <form method="post" enctype="multipart/form-data" class="space-y-5 rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-100">
+      {% csrf_token %}
+      <div class="grid gap-4 md:grid-cols-2">
+        {% for field in form %}
+          {% with widget_type=field.field.widget.input_type|default_if_none:"textarea" %}
+          <div class="space-y-1 {% if widget_type == 'textarea' or widget_type == 'file' %}md:col-span-2{% endif %}">
+            <label class="mb-1 block text-sm font-semibold text-slate-800">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<p class="text-xs text-slate-500">{{ field.help_text }}</p>{% endif %}
+            {% if field.errors %}<p class="text-sm text-red-600">{{ field.errors|striptags }}</p>{% endif %}
+          </div>
+          {% endwith %}
+        {% endfor %}
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="submit" class="inline-flex items-center justify-center rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow transition hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg">Submit manuscript</button>
+        <span class="text-sm text-slate-600">Accepted file types: PDF, DOC, DOCX</span>
+      </div>
+    </form>
+    <div class="space-y-4 rounded-2xl bg-slate-900 p-6 text-white shadow-lg">
+      <h2 class="text-lg font-semibold">Submission tips</h2>
+      <ul class="space-y-2 text-sm text-slate-200">
+        <li class="flex items-start gap-2">
+          <span class="mt-1 h-2 w-2 rounded-full bg-emerald-300"></span>
+          <span>Include author affiliations and key terms for faster routing.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="mt-1 h-2 w-2 rounded-full bg-emerald-300"></span>
+          <span>Remove identifying information if your manuscript requires blind review.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="mt-1 h-2 w-2 rounded-full bg-emerald-300"></span>
+          <span>Upload supplementary materials as a single archive when possible.</span>
+        </li>
+      </ul>
+      <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
+        <div class="text-xs uppercase tracking-wide text-blue-200">Need a hand?</div>
+        <p class="text-blue-50">Reach the editorial office at {{ site_settings.contact_email|default:"editor@example.com" }}{% if site_settings.contact_phone %} or {{ site_settings.contact_phone }}{% endif %}.</p>
+      </div>
+      <div class="rounded-xl bg-white/10 p-4 text-sm">
+        <div class="text-xs uppercase tracking-wide text-blue-200">What happens next</div>
+        <p class="text-blue-50">We confirm receipt, share timelines, and connect you with reviewers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

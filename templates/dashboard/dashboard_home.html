@@ -1,0 +1,54 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+  <div class="rounded-lg bg-white p-4 shadow">
+    <div class="text-sm text-slate-500">Issues</div>
+    <div class="text-2xl font-semibold">{{ issue_count }}</div>
+  </div>
+  <div class="rounded-lg bg-white p-4 shadow">
+    <div class="text-sm text-slate-500">Articles</div>
+    <div class="text-2xl font-semibold">{{ article_count }}</div>
+  </div>
+  <div class="rounded-lg bg-white p-4 shadow">
+    <div class="text-sm text-slate-500">Pending submissions</div>
+    <div class="text-2xl font-semibold">{{ pending_submissions }}</div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+  <div class="rounded-lg bg-white p-4 shadow">
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="text-lg font-semibold">Recent submissions</h2>
+      <a href="/prism-admin/submissions/" class="text-sm text-blue-600">View all</a>
+    </div>
+    <div class="divide-y divide-slate-200">
+      {% for submission in latest_submissions %}
+        <div class="py-2 text-sm">
+          <div class="font-medium">{{ submission.title }}</div>
+          <div class="text-slate-500">{{ submission.name }} — {{ submission.get_status_display }}</div>
+        </div>
+      {% empty %}
+        <p class="text-sm text-slate-500">No submissions yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="rounded-lg bg-white p-4 shadow">
+    <div class="mb-3 flex items-center justify-between">
+      <h2 class="text-lg font-semibold">Recent articles</h2>
+      <a href="/prism-admin/articles/" class="text-sm text-blue-600">View all</a>
+    </div>
+    <div class="divide-y divide-slate-200">
+      {% for article in latest_articles %}
+        <div class="py-2 text-sm">
+          <div class="font-medium">{{ article.title }}</div>
+          <div class="text-slate-500">{{ article.get_status_display }}</div>
+        </div>
+      {% empty %}
+        <p class="text-sm text-slate-500">No articles yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

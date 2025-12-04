@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}{{ site_settings.journal_name|default:"Prism Journal" }}{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <a href="/" class="text-xl font-semibold text-slate-900 transition hover:text-blue-700">
+        {{ site_settings.journal_name|default:"Prism Journal" }}
+      </a>
+      <div class="flex items-center gap-3">
+        <nav class="hidden items-center space-x-4 text-sm font-semibold text-slate-700 md:flex">
+          <a href="/" class="rounded-full px-3 py-2 transition hover:-translate-y-0.5 hover:bg-slate-100 hover:text-blue-700">Home</a>
+          <a href="/issues/" class="rounded-full px-3 py-2 transition hover:-translate-y-0.5 hover:bg-slate-100 hover:text-blue-700">Issues</a>
+          <a href="/about/" class="rounded-full px-3 py-2 transition hover:-translate-y-0.5 hover:bg-slate-100 hover:text-blue-700">About</a>
+        </nav>
+        <a href="/submit-article/" class="hidden items-center justify-center rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow transition hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-lg md:inline-flex">Submit</a>
+        <button id="mobile-nav-toggle" type="button" class="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow md:hidden">Menu</button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mx-auto hidden max-w-6xl flex-col gap-2 px-4 pb-4 text-sm font-semibold text-slate-800 md:hidden">
+      <a href="/" class="rounded-lg px-3 py-2 transition hover:bg-slate-100 hover:text-blue-700">Home</a>
+      <a href="/issues/" class="rounded-lg px-3 py-2 transition hover:bg-slate-100 hover:text-blue-700">Issues</a>
+      <a href="/submit-article/" class="rounded-lg px-3 py-2 transition hover:bg-slate-100 hover:text-blue-700">Submit</a>
+      <a href="/about/" class="rounded-lg px-3 py-2 transition hover:bg-slate-100 hover:text-blue-700">About</a>
+    </nav>
+  </div>
+
+  <main class="mx-auto max-w-6xl px-4 py-8">
+    {% include 'includes/messages.html' %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 text-sm text-slate-600">
+      <div>{{ site_settings.journal_name|default:"Prism Journal" }}</div>
+      <div>Contact: {{ site_settings.contact_email|default:"editor@example.com" }}</div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const toggle = document.getElementById("mobile-nav-toggle");
+      const menu = document.getElementById("mobile-nav");
+      if (toggle && menu) {
+        toggle.addEventListener("click", function () {
+          menu.classList.toggle("hidden");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

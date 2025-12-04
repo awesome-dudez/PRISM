@@ -1,0 +1,16 @@
+{% extends "public/base.html" %}
+{% block title %}Issues — {{ site_settings.journal_name|default:"Prism Journal" }}{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-2xl font-semibold">Issues & Archives</h1>
+<div class="grid gap-4 md:grid-cols-2">
+  {% for issue in issues %}
+    <a href="/issues/{{ issue.year }}/{{ issue.slug }}/" class="rounded-lg bg-white p-4 shadow hover:shadow-md">
+      <div class="text-sm text-slate-600">Volume {{ issue.volume }} · Number {{ issue.number }}</div>
+      <div class="text-lg font-semibold">{{ issue.year }}</div>
+      <div class="text-sm text-slate-600">{{ issue.description|default:"" }}</div>
+    </a>
+  {% empty %}
+    <p class="text-slate-600">No issues published yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

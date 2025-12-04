@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Page{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-xl font-semibold">Edit Page</h1>
+<form method="post" class="space-y-4 rounded-lg bg-white p-4 shadow">
+  {% csrf_token %}
+  {% for field in form %}
+    <div>
+      <label class="mb-1 block text-sm font-medium text-slate-700">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}
+        <p class="text-sm text-red-600">{{ field.errors|striptags }}</p>
+      {% endif %}
+    </div>
+  {% endfor %}
+  <div class="flex gap-2">
+    <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Save</button>
+    <a href="/prism-admin/pages/" class="rounded px-4 py-2 text-sm font-semibold text-slate-700">Cancel</a>
+  </div>
+</form>
+{% endblock %}

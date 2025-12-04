@@ -1,0 +1,19 @@
+{% extends "public/base.html" %}
+{% block title %}{{ article.title }} — {{ site_settings.journal_name|default:"Prism Journal" }}{% endblock %}
+{% block content %}
+<article class="space-y-4">
+  <header class="space-y-1">
+    <p class="text-sm text-slate-500">{{ article.issue }}</p>
+    <h1 class="text-3xl font-bold">{{ article.title }}</h1>
+    <p class="text-slate-700">{{ article.authors }}</p>
+  </header>
+  <div class="rounded-lg bg-white p-4 shadow">
+    <h2 class="text-lg font-semibold">Abstract</h2>
+    <p class="mt-2 text-slate-700 whitespace-pre-line">{{ article.abstract }}</p>
+    <div class="mt-3 text-sm text-slate-500">Keywords: {{ article.keywords }}</div>
+    {% if article.pdf %}
+      <a href="{{ article.pdf.url }}" class="mt-4 inline-flex items-center rounded bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Download PDF</a>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

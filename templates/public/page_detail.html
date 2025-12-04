@@ -1,0 +1,8 @@
+{% extends "public/base.html" %}
+{% block title %}{{ page.title }} — {{ site_settings.journal_name|default:"Prism Journal" }}{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-2xl font-semibold">{{ page.title }}</h1>
+<div class="prose max-w-none">
+  {{ page.body|linebreaks }}
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Announcements{% endblock %}
+{% block content %}
+<div class="mb-4 flex items-center justify-between">
+  <h1 class="text-xl font-semibold">Announcements</h1>
+  <a href="/prism-admin/announcements/new/" class="rounded bg-blue-600 px-3 py-2 text-sm font-semibold text-white">Add announcement</a>
+</div>
+<div class="overflow-hidden rounded-lg bg-white shadow">
+  <table class="min-w-full divide-y divide-slate-200 text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr>
+        <th class="px-4 py-2">Title</th>
+        <th class="px-4 py-2">Publish date</th>
+        <th class="px-4 py-2">Home</th>
+        <th class="px-4 py-2">Active</th>
+        <th class="px-4 py-2"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200">
+      {% for announcement in announcements %}
+        <tr>
+          <td class="px-4 py-2 font-medium">{{ announcement.title }}</td>
+          <td class="px-4 py-2">{{ announcement.publish_date }}</td>
+          <td class="px-4 py-2">{{ announcement.show_on_home|yesno:"Yes,No" }}</td>
+          <td class="px-4 py-2">{{ announcement.is_active|yesno:"Yes,No" }}</td>
+          <td class="px-4 py-2 text-right"><a class="text-blue-600" href="/prism-admin/announcements/{{ announcement.id }}/edit/">Edit</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="px-4 py-3 text-center text-slate-500">No announcements yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

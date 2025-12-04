@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Pages{% endblock %}
+{% block content %}
+<h1 class="mb-4 text-xl font-semibold">Pages</h1>
+<div class="overflow-hidden rounded-lg bg-white shadow">
+  <table class="min-w-full divide-y divide-slate-200 text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr>
+        <th class="px-4 py-2">Title</th>
+        <th class="px-4 py-2">Slug</th>
+        <th class="px-4 py-2">Status</th>
+        <th class="px-4 py-2"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200">
+      {% for page in pages %}
+        <tr>
+          <td class="px-4 py-2 font-medium">{{ page.title }}</td>
+          <td class="px-4 py-2">{{ page.slug }}</td>
+          <td class="px-4 py-2">{{ page.get_status_display }}</td>
+          <td class="px-4 py-2 text-right"><a class="text-blue-600" href="/prism-admin/pages/{{ page.slug }}/edit/">Edit</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="px-4 py-3 text-center text-slate-500">No pages yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
